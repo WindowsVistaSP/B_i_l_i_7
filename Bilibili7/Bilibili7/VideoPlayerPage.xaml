@@ -1,0 +1,144 @@
+﻿<phone:PhoneApplicationPage 
+    x:Class="Bilibili7.VideoPlayerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:phone="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone"
+    xmlns:shell="clr-namespace:Microsoft.Phone.Shell;assembly=Microsoft.Phone"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    SupportedOrientations="Landscape" Orientation="Landscape"
+    mc:Ignorable="d" d:DesignHeight="480" d:DesignWidth="728"
+    shell:SystemTray.IsVisible="True"
+    shell:SystemTray.BackgroundColor="Black"
+    shell:SystemTray.ForegroundColor="White"
+    xmlns:my="clr-namespace:Coding4Fun.Phone.Controls;assembly=Coding4Fun.Phone.Controls" xmlns:toolkit="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone.Controls.Toolkit">
+	<phone:PhoneApplicationPage.Resources>
+		<Storyboard x:Name="ShowBar">
+			<DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)" Storyboard.TargetName="grid1">
+				<EasingDoubleKeyFrame KeyTime="0" Value="134">
+					<EasingDoubleKeyFrame.EasingFunction>
+						<QuadraticEase EasingMode="EaseIn"/>
+					</EasingDoubleKeyFrame.EasingFunction>
+				</EasingDoubleKeyFrame>
+				<EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="-10">
+					<EasingDoubleKeyFrame.EasingFunction>
+						<QuadraticEase EasingMode="EaseOut"/>
+					</EasingDoubleKeyFrame.EasingFunction>
+				</EasingDoubleKeyFrame>
+				<EasingDoubleKeyFrame KeyTime="0:0:0.5" Value="0">
+					<EasingDoubleKeyFrame.EasingFunction>
+						<QuadraticEase EasingMode="EaseOut"/>
+					</EasingDoubleKeyFrame.EasingFunction>
+				</EasingDoubleKeyFrame>
+			</DoubleAnimationUsingKeyFrames>
+		</Storyboard>
+		<Storyboard x:Name="HideBar">
+			<DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.TranslateY)" Storyboard.TargetName="grid1">
+				<EasingDoubleKeyFrame KeyTime="0" Value="0">
+					<EasingDoubleKeyFrame.EasingFunction>
+						<QuarticEase EasingMode="EaseOut"/>
+					</EasingDoubleKeyFrame.EasingFunction>
+				</EasingDoubleKeyFrame>
+				<EasingDoubleKeyFrame KeyTime="0:0:0.5" Value="134">
+					<EasingDoubleKeyFrame.EasingFunction>
+						<QuarticEase EasingMode="EaseOut"/>
+					</EasingDoubleKeyFrame.EasingFunction>
+				</EasingDoubleKeyFrame>
+			</DoubleAnimationUsingKeyFrames>
+		</Storyboard>
+	</phone:PhoneApplicationPage.Resources>
+
+
+
+    <!--动画-->
+    <toolkit:TransitionService.NavigationInTransition>
+        <toolkit:NavigationInTransition>
+            <toolkit:NavigationInTransition.Backward>
+                <!-- 从其他页面返回时，使用 SwivelTransition 的 BackwardIn 模式 -->
+                <toolkit:SwivelTransition Mode="BackwardIn"/>
+            </toolkit:NavigationInTransition.Backward>
+            <toolkit:NavigationInTransition.Forward>
+                <!-- 从其他页面首次进入时，使用 SwivelTransition 的 ForwardIn 模式 -->
+                <toolkit:SwivelTransition Mode="ForwardIn"/>
+            </toolkit:NavigationInTransition.Forward>
+        </toolkit:NavigationInTransition>
+    </toolkit:TransitionService.NavigationInTransition>
+
+    <toolkit:TransitionService.NavigationOutTransition>
+        <toolkit:NavigationOutTransition>
+            <toolkit:NavigationOutTransition.Backward>
+                <!-- 按返回键离开当前页面时，使用 SwivelTransition 的 BackwardOut 模式 -->
+                <toolkit:SwivelTransition Mode="BackwardOut"/>
+            </toolkit:NavigationOutTransition.Backward>
+            <toolkit:NavigationOutTransition.Forward>
+                <!-- 向前导航离开当前页面时，使用 SwivelTransition 的 ForwardOut 模式 -->
+                <toolkit:SwivelTransition Mode="ForwardOut"/>
+            </toolkit:NavigationOutTransition.Forward>
+        </toolkit:NavigationOutTransition>
+    </toolkit:TransitionService.NavigationOutTransition>
+    
+    
+    
+    <!--LayoutRoot 是包含所有页面内容的根网格-->
+    <Grid x:Name="LayoutRoot" Background="Black">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!--TitlePanel 包含应用程序的名称和页标题-->
+        <!--ContentPanel - 在此处放置其他内容-->
+        <Grid x:Name="ContentPanel" Grid.Row="1" Tap="ContentPanel_Tap">
+            <MediaElement Height="480" HorizontalAlignment="Left" Name="mediaElement1" VerticalAlignment="Top" Width="728" Volume="1" MediaOpened="mediaElement1_MediaOpened" MediaFailed="mediaElement1_MediaFailed" MediaEnded="mediaElement1_MediaEnded" Stretch="UniformToFill" />
+            <Rectangle Height="480" HorizontalAlignment="Left" Fill="Transparent" Name="rectangle2" Stroke="{x:Null}" StrokeThickness="1" VerticalAlignment="Top" Width="728" Tap="rectangle2_Tap" />
+            <Grid Height="480" HorizontalAlignment="Left" Name="Danmu_Grid" VerticalAlignment="Top" Width="728" />
+        </Grid>
+        <Grid Height="151" HorizontalAlignment="Left" Margin="0,349,0,0" Name="grid1" VerticalAlignment="Top" Width="728" Grid.Row="1" RenderTransformOrigin="0.5,0.5">
+        	<Grid.RenderTransform>
+        		<CompositeTransform/>
+        	</Grid.RenderTransform>
+            <Rectangle Height="151" HorizontalAlignment="Left" Name="rectangle1" Stroke="Black" StrokeThickness="1" VerticalAlignment="Top" Width="728" Fill="#80000000" RenderTransformOrigin="0.5,0.5" >
+            </Rectangle>
+            <my:SuperSlider BackgroundSize="16" Margin="6,10,6,29" Name="superslider1" ProgressSize="16" Value="0" Background="#2FFFFFFF" RenderTransformOrigin="0.5,0.5" ValueChanged="superslider1_ValueChanged" ManipulationStarted="superslider1_ManipulationStarted" ManipulationCompleted="superslider1_ManipulationCompleted">
+                <my:SuperSlider.Thumb>
+                    <Grid Height="16" Width="16">
+                        <Rectangle Stroke="Black" StrokeThickness="6" />
+                        <Rectangle Stroke="White" StrokeThickness="3" />
+                    </Grid>
+                </my:SuperSlider.Thumb>
+            </my:SuperSlider>
+            <my:RoundButton BorderBrush="White" Foreground="White" Height="72" HorizontalAlignment="Left" ImageSource="/Bilibili7;component/images/play.png" Margin="326,59,0,0" Name="roundButton1" VerticalAlignment="Center" Width="71" RenderTransformOrigin="0.5,0.5" Click="roundButton1_Click">
+            	
+            </my:RoundButton>
+            <my:RoundButton BorderBrush="White" Foreground="White" Height="72" HorizontalAlignment="Left" ImageSource="/Bilibili7;component/images/last.png" Margin="249,59,0,0" Name="roundButton2" VerticalAlignment="Center" Width="71" RenderTransformOrigin="0.5,0.5" Click="roundButton2_Click">
+            	
+            </my:RoundButton>
+            <my:RoundButton BorderBrush="White" Foreground="White" Height="72" HorizontalAlignment="Right" ImageSource="/Bilibili7;component/images/next.png" Margin="0,59,254,0" Name="roundButton3" VerticalAlignment="Center" Width="71" RenderTransformOrigin="0.5,0.5" Click="roundButton3_Click">
+            	
+            </my:RoundButton>
+            <TextBlock Height="30" HorizontalAlignment="Left" Margin="6,0,0,0" Name="textBlock1" Text="TextBlock" VerticalAlignment="Top" Foreground="White" RenderTransformOrigin="0.5,0.5" >
+            	
+            </TextBlock>
+            <my:RoundButton BorderBrush="White" Foreground="White" Height="72" HorizontalAlignment="Right" ImageSource="/Bilibili7;component/images/close.png" Margin="0,59,6,0" Name="roundButton4" VerticalAlignment="Center" Width="71" Click="roundButton4_Click" RenderTransformOrigin="0.5,0.5" >
+            	
+            </my:RoundButton>
+            <my:RoundToggleButton Height="72" HorizontalAlignment="Left" Margin="5,69,0,0" Name="roundToggleButton1" VerticalAlignment="Top" ImageSource="/Bilibili7;component/images/danmu.png" Checked="roundToggleButton1_Checked" Unchecked="roundToggleButton1_Unchecked" />
+        </Grid>
+    </Grid>
+ 
+    <!--演示 ApplicationBar 用法的示例代码-->
+    <!--<phone:PhoneApplicationPage.ApplicationBar>
+        <shell:ApplicationBar IsVisible="True" IsMenuEnabled="True">
+            <shell:ApplicationBarIconButton IconUri="/Images/appbar_button1.png" Text="按钮 1"/>
+            <shell:ApplicationBarIconButton IconUri="/Images/appbar_button2.png" Text="按钮 2"/>
+            <shell:ApplicationBar.MenuItems>
+                <shell:ApplicationBarMenuItem Text="菜单项 1"/>
+                <shell:ApplicationBarMenuItem Text="菜单项 2"/>
+            </shell:ApplicationBar.MenuItems>
+        </shell:ApplicationBar>
+    </phone:PhoneApplicationPage.ApplicationBar>-->
+
+</phone:PhoneApplicationPage>

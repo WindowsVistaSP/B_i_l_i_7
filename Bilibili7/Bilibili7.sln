@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bilibili7", "Bilibili7\Bilibili7.csproj", "{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9322EA99-4F3C-44D5-8A98-8FBF48132EBB}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

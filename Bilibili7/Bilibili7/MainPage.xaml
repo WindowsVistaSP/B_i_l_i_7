@@ -1,0 +1,106 @@
+﻿<phone:PhoneApplicationPage 
+    x:Class="Bilibili7.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:phone="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone"
+    xmlns:shell="clr-namespace:Microsoft.Phone.Shell;assembly=Microsoft.Phone"
+    xmlns:controls="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="800" 
+    FontFamily="{StaticResource PhoneFontFamilyNormal}"
+    FontSize="{StaticResource PhoneFontSizeNormal}"
+    Foreground="{StaticResource PhoneForegroundBrush}"
+    SupportedOrientations="Portrait"  Orientation="Portrait"
+    shell:SystemTray.IsVisible="False" xmlns:my="clr-namespace:Coding4Fun.Phone.Controls;assembly=Coding4Fun.Phone.Controls" xmlns:toolkit="clr-namespace:Microsoft.Phone.Controls;assembly=Microsoft.Phone.Controls.Toolkit">
+
+
+    <!--动画2-->
+    <toolkit:TransitionService.NavigationInTransition>
+        <toolkit:NavigationInTransition>
+            <!-- 从其他页面返回时 (按返回键)，从右侧滑入并淡入 -->
+            <toolkit:NavigationInTransition.Backward>
+                <toolkit:SlideTransition Mode="SlideRightFadeIn"/>
+            </toolkit:NavigationInTransition.Backward>
+            <!-- 从上一页进入时，从左侧滑入并淡入 -->
+            <toolkit:NavigationInTransition.Forward>
+                <toolkit:SlideTransition Mode="SlideLeftFadeIn"/>
+            </toolkit:NavigationInTransition.Forward>
+        </toolkit:NavigationInTransition>
+    </toolkit:TransitionService.NavigationInTransition>
+
+    <!-- 配置页面退出时的动画（可选） -->
+    <toolkit:TransitionService.NavigationOutTransition>
+        <toolkit:NavigationOutTransition>
+            <!-- 返回上一页时，向右滑出并淡出 -->
+            <toolkit:NavigationOutTransition.Backward>
+                <toolkit:SlideTransition Mode="SlideRightFadeOut"/>
+            </toolkit:NavigationOutTransition.Backward>
+            <!-- 进入下一页时，向左滑出并淡出 -->
+            <toolkit:NavigationOutTransition.Forward>
+                <toolkit:SlideTransition Mode="SlideLeftFadeOut"/>
+            </toolkit:NavigationOutTransition.Forward>
+        </toolkit:NavigationOutTransition>
+    </toolkit:TransitionService.NavigationOutTransition>
+
+    <!--LayoutRoot 是包含所有页面内容的根网格-->
+    <Grid x:Name="LayoutRoot" Background="Transparent">
+ 
+        <!--Panorama 控件-->
+        <controls:Panorama Title="Bilibili7" Foreground="#FFFFFF">
+            <controls:Panorama.Background>
+                <ImageBrush ImageSource="PanoramaBackground.png"/>
+            </controls:Panorama.Background>
+ 
+            <!--Panorama 项目一-->
+            <controls:PanoramaItem Header="热门" Foreground="#FFFFFF">
+                <Grid Height="492" HorizontalAlignment="Left" Margin="0" Name="grid1" VerticalAlignment="Top" Width="410">
+                    <Grid Height="388" Name="grid3" Width="410" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <my:ProgressOverlay HorizontalAlignment="Left" Name="progressOverlay1" VerticalAlignment="Top" Height="388" Width="410" IsEnabled="True">
+                            <my:ProgressOverlay.Content>
+                                <StackPanel>
+                                    <TextBlock Text="加载视频列表中..." TextAlignment="Center" />
+                                    <TextBlock Text="刚加载出来时可能无法滑动屏幕" TextAlignment="Center" />
+                                    <ProgressBar IsIndeterminate="True" />
+                                </StackPanel>
+                            </my:ProgressOverlay.Content>
+                        </my:ProgressOverlay>
+                        <ListBox Name="listBox1" Height="388" Width="410" HorizontalAlignment="Left" VerticalAlignment="Top" SelectionChanged="listBox1_SelectionChanged" />
+                    </Grid>
+                    <Grid Height="104" Name="grid2" Width="410" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <my:RoundButton Content="换一批" Height="91" HorizontalAlignment="Left" Name="roundButton1" VerticalAlignment="Center" Width="71" Margin="192,5,0,8" BorderBrush="White" Foreground="White" ImageSource="/Bilibili7;component/images/reset.png" Click="roundButton1_Click" />
+                    </Grid>
+                </Grid>
+            </controls:PanoramaItem>
+
+            <!--Panorama 项目二-->
+            <!--使用“Orientation="Horizontal"”可使面板水平放置-->
+            <controls:PanoramaItem Header="搜索" Foreground="#FFFFFF">
+                <Grid Height="492" HorizontalAlignment="Left" Margin="0" Name="grid4" VerticalAlignment="Top" Width="410">
+                    <Grid Height="100" Name="grid5" Width="410" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <my:RoundButton Height="77" HorizontalAlignment="Left" Margin="328,11,0,12" Name="roundButton4" VerticalAlignment="Center" Width="71" BorderBrush="#FFFFFF" Foreground="#FFFFFF" ImageSource="/Bilibili7;component/images/search.png" Click="roundButton4_Click" />
+                        <toolkit:PhoneTextBox Height="72" HorizontalAlignment="Left" Margin="5,11,0,0" Name="phoneTextBox1" Text="" VerticalAlignment="Top" Width="315" Hint="" Background="#BFFFFFFF" BorderBrush="#BFFFFFFF" Foreground="#77000000" TextChanged="phoneTextBox1_TextChanged" />
+                    </Grid>
+                    <Grid Height="288" Name="grid7" Width="410" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,100,0,0">
+                        <my:ProgressOverlay HorizontalAlignment="Left" Name="progressOverlay2" VerticalAlignment="Top" Height="288" Width="410" IsEnabled="True">
+                            <my:ProgressOverlay.Content>
+                                <StackPanel>
+                                    <TextBlock Text="加载视频列表中..." TextAlignment="Center" />
+                                    <TextBlock Text="刚加载出来时可能无法滑动屏幕" TextAlignment="Center" />
+                                    <ProgressBar IsIndeterminate="True" />
+                                </StackPanel>
+                            </my:ProgressOverlay.Content>
+                        </my:ProgressOverlay>
+                        <ListBox Name="listBox2" Height="288" Width="410" HorizontalAlignment="Left" VerticalAlignment="Top" SelectionChanged="listBox2_SelectionChanged" />
+                    </Grid>
+                    <Grid Height="104" Name="grid6" Width="410" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                        <my:RoundButton Content="关于" Height="91" HorizontalAlignment="Left" Name="roundButton2" VerticalAlignment="Center" Width="71" Margin="261,5,0,8" BorderBrush="#FFFFFF" Foreground="#FFFFFF" Click="roundButton2_Click" ImageSource="/Bilibili7;component/images/question.png" />
+                        <my:RoundButton Content="下一页" Height="91" HorizontalAlignment="Right" Margin="0,5,147,8" Name="roundButton3" VerticalAlignment="Center" Width="71" BorderBrush="#FFFFFF" Foreground="#FFFFFF" Click="roundButton3_Click" ImageSource="/Bilibili7;component/images/next.png" IsEnabled="True" />
+                        <my:RoundButton BorderBrush="#FFFFFF" Content="上一页" Foreground="#FFFFFF" Height="91" HorizontalAlignment="Left" ImageSource="/Bilibili7;component/images/last.png" IsEnabled="True" Margin="123,5,0,8" Name="roundButton5" VerticalAlignment="Center" Width="71" Click="roundButton5_Click" />
+                    </Grid>
+                </Grid>
+            </controls:PanoramaItem>
+        </controls:Panorama>
+        
+    </Grid>
+</phone:PhoneApplicationPage>
